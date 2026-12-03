@@ -292,7 +292,7 @@ class TestSkillManageBatch(unittest.TestCase):
             staged.update(payload=payload, summary=summary)
             return {"id": "pend_1"}
 
-        import tools.write_approval as wa
+        import approval.write_approval as wa
 
         with _patch.object(wa, "evaluate_gate", return_value=_Decision()), \
              _patch.object(wa, "stage_write", side_effect=fake_stage_write):
@@ -315,7 +315,7 @@ class TestSkillEditApprovalSwitch(unittest.TestCase):
     independently; an unset edits switch follows write_approval."""
 
     def _key(self, cfg, actions):
-        import tools.write_approval as wa
+        import approval.write_approval as wa
         with patch("hermes_cli.config.load_config", return_value={"skills": cfg}):
             return wa.skill_gate_key(actions)
 
@@ -339,7 +339,7 @@ class TestSkillEditApprovalSwitch(unittest.TestCase):
         self.assertEqual(self._key(cfg, ["create", "patch"]), "write_approval_edits")
 
     def test_evaluate_gate_stages_with_the_right_key(self):
-        import tools.write_approval as wa
+        import approval.write_approval as wa
         cfg = {"skills": {"write_approval": True, "write_approval_edits": False}}
         with patch("hermes_cli.config.load_config", return_value=cfg):
             self.assertTrue(wa.evaluate_gate(wa.SKILLS, skill_actions=["patch"]).allow)

@@ -34,7 +34,7 @@ def _gate_on():
 
 
 def test_too_long_create_is_refused_before_staging(home):
-    import tools.write_approval as wa
+    import approval.write_approval as wa
     desc = "Use when " + "y" * 120 + "."
     with _gate_on(), patch.object(wa, "stage_write") as stage:
         out = json.loads(home.skill_manage(action="", name="", operations=[
@@ -44,7 +44,7 @@ def test_too_long_create_is_refused_before_staging(home):
 
 
 def test_bad_name_create_is_refused_before_staging(home):
-    import tools.write_approval as wa
+    import approval.write_approval as wa
     with _gate_on(), patch.object(wa, "stage_write") as stage:
         out = json.loads(home.skill_manage(action="", name="", operations=[
             {"action": "create", "name": "Bad Name", "content": SK.format(n="x", d="Use when probing.")}]))
@@ -53,7 +53,7 @@ def test_bad_name_create_is_refused_before_staging(home):
 
 
 def test_valid_create_still_stages(home):
-    import tools.write_approval as wa
+    import approval.write_approval as wa
     with _gate_on(), patch.object(wa, "stage_write", return_value={"id": "p1"}) as stage:
         out = json.loads(home.skill_manage(action="", name="", operations=[
             {"action": "create", "name": "probe", "content": SK.format(n="probe", d="Use when probing.")}]))

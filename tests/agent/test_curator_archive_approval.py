@@ -20,7 +20,7 @@ def env(tmp_path, monkeypatch):
     importlib.reload(usage)
     from agent import curator
     importlib.reload(curator)
-    from tools import write_approval as wa
+    from approval import write_approval as wa
     monkeypatch.setattr(usage, "_prune_builtins_enabled", lambda: False)
     monkeypatch.setattr(curator, "_load_config", lambda: {"archive_approval": True})
     return {"home": home, "c": curator, "u": usage, "wa": wa}

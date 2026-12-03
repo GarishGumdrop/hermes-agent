@@ -34,7 +34,7 @@ def _run(cfg, args, answer="deny", approval_mode="off"):
 
     cu.set_approval_callback(prompt)
     with patch("hermes_cli.config.load_config", return_value={"computer_use": cfg}), \
-         patch("tools.approval_context._get_approval_mode", return_value=approval_mode):
+         patch("approval.context._get_approval_mode", return_value=approval_mode):
         out = cu.handle_computer_use(args, session_id="cap-approval")
     return asked, out
 
@@ -71,12 +71,12 @@ def test_listing_windows_is_not_a_capture(_state):
 
 
 def test_schema_description_follows_the_setting():
-    import model_tools
+    from tools import schemas as tool_schemas
     from tools.computer_use.schema import COMPUTER_USE_SCHEMA
 
     td = {"type": "function", "function": {**COMPUTER_USE_SCHEMA, "name": "computer_use"}}
     with patch("hermes_cli.config.load_config", return_value={"computer_use": {"capture_approval": True}}):
-        desc = model_tools._rewrite_computer_use(td, set())["function"]["parameters"]["properties"]["action"]["description"]
+        desc = tool_schemas._rewrite_computer_use(td, set())["function"]["parameters"]["properties"]["action"]["description"]
     assert "approval prompt every time" in desc and "is free" not in desc
     with patch("hermes_cli.config.load_config", return_value={}):
-        assert model_tools._rewrite_computer_use(td, set()) is td
+        assert tool_schemas._rewrite_computer_use(td, set()) is td

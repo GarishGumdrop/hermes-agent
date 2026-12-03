@@ -24,17 +24,20 @@ class _Manager:
 
 
 def test_release_stops_only_the_deleted_profiles_host(tmp_path, monkeypatch):
+    from hermes_constants import hermes_home_key
+
     doomed_home = (tmp_path / "profiles" / "doomed").resolve()
     kept_home = (tmp_path / "profiles" / "kept").resolve()
+    doomed_key, kept_key = hermes_home_key(doomed_home), hermes_home_key(kept_home)
     doomed, kept = _Manager(), _Manager()
-    monkeypatch.setattr(plugins, "_plugin_managers_by_home", {doomed_home: doomed, kept_home: kept})
+    monkeypatch.setattr(plugins, "_plugin_managers_by_home", {doomed_key: doomed, kept_key: kept})
     monkeypatch.setattr(plugins, "_plugin_manager", doomed)
 
     assert plugins.release_plugin_manager_for_home(tmp_path / "profiles" / "doomed") is True
 
     assert doomed._plugin_host_instance.stopped and doomed.unloaded
-    assert doomed_home not in plugins._plugin_managers_by_home
+    assert doomed_key not in plugins._plugin_managers_by_home
     assert plugins._plugin_manager is None
     assert not kept._plugin_host_instance.stopped and not kept.unloaded
-    assert plugins._plugin_managers_by_home == {kept_home: kept}
+    assert plugins._plugin_managers_by_home == {kept_key: kept}
     assert plugins.release_plugin_manager_for_home(doomed_home) is False

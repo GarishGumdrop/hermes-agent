@@ -241,7 +241,7 @@ def test_delete_forever_one_and_all(db, store):
 
 def test_trashed_copies_keep_spillover_archives_until_purged(db, store):
     from session_retention import collect_retired_media
-    from tools.tool_result_storage import referenced_spillover_names
+    from tools.results import referenced_spillover_names
     home = trash.store_home(db)
     spill_dir = home / 'cache' / 'spillover'
     spill_dir.mkdir(parents=True)

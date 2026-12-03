@@ -65,7 +65,7 @@ This file is the list that review works from.
 - **Files:** `agent/curator.py` (`archive_approval_enabled`, `_load_proposals` / `_save_proposals`,
   `_settle_proposals`, `_propose_archive`, the `approval` branch of the inactivity archive);
   `tools/skill_manager_tool.py` (the `archive` handler `_archive_approved`, not in the tool schema);
-  `tools/write_approval.py` (`plain_summary` on `stage_write`, the `archive` gist);
+  `approval/write_approval.py` (`plain_summary` on `stage_write`, the `archive` gist);
   `hermes_cli/config_defaults.py` (`curator.archive_approval`); tests in
   `tests/agent/test_curator_archive_approval.py`. Added 15 Oct 2026 (6506fd9934); this entry was
   missing from this file until 14 Nov 2026.
@@ -81,7 +81,7 @@ This file is the list that review works from.
 
 ### 4. Separate approval switch for edits to existing skills
 
-- **Files:** `tools/write_approval.py` (`EDITS_CONFIG_KEY`, `skill_edit_approval_enabled`,
+- **Files:** `approval/write_approval.py` (`EDITS_CONFIG_KEY`, `skill_edit_approval_enabled`,
   `skill_review_enabled`, `skill_gate_key`, the `skill_actions` branch of
   `evaluate_gate`); `tools/skill_manager_tool.py` (`_run_write_gate` takes the
   write's actions); one argument in `tools/skill_manager_batch.py`; the
@@ -103,8 +103,8 @@ This file is the list that review works from.
 ### 5. Approval prompt for every computer-use screen capture
 
 - **Files:** `tools/computer_use/tool.py` (`capture_approval_enabled`, `_capture_needs_approval`, the
-  `capture` scope in `handle_computer_use`, capture wording in `_request_approval`); `tools/approval.py`
-  (`ignore_bypass` on `_run_approval_gate`); `model_tools.py` (`_rewrite_computer_use`);
+  `capture` scope in `handle_computer_use`, capture wording in `_request_approval`); `approval/gate.py`
+  (`ignore_bypass` on `_run_approval_gate`); `tools/schemas.py` (`_rewrite_computer_use`);
   `hermes_cli/config_defaults.py` (`computer_use.capture_approval`, and `skills.write_approval_edits`
   from change 4); docs in `website/docs/user-guide/features/computer-use.md`; tests in
   `tests/tools/test_computer_use_capture_approval.py`.
@@ -413,7 +413,7 @@ This file is the list that review works from.
   emptied directory failed with WinError 32 and the host outlived desktop app restarts. Reported
   upstream as NousResearch #159497.
 - **If it breaks:** `delete_profile` must stop the deleted profile's host before the rmtree. Hook
-  points: `_plugin_managers_by_home` (keyed by resolved home), `PluginManager._plugin_host_instance`,
+  points: `_plugin_managers_by_home` (keyed by `hermes_home_key`), `PluginManager._plugin_host_instance`,
   `PluginHost.shutdown`. Retire this entry if NousResearch stops the host on delete itself.
 
 ## Pending review
